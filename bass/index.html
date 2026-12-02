@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>貝斯譜目錄</title>
+<style>
+:root{--bg:#fafaf7;--fg:#222;--muted:#666;--line:#ddd;--accent:#2f6f8f}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1e;--fg:#eee;--muted:#aaa;--line:#444;--accent:#7fb8d6}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC",sans-serif}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
+nav.top a{font-size:14px;color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px}
+nav.top a.on{background:var(--accent);color:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:16px} h1{font-size:22px;margin:8px 0 14px}
+input{font-size:16px;padding:6px 10px;width:100%;max-width:360px;box-sizing:border-box;margin-bottom:12px}
+table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:16px}
+th{color:var(--muted);font-weight:normal;font-size:14px} td a{color:var(--accent);text-decoration:none}
+.empty{color:var(--muted)}
+</style></head><body>
+<nav class="top"><a href="../">首頁</a><a href="../drum/">鼓譜</a><a href="../bass/" class="on">貝斯譜</a><a href="../piano/">鋼琴譜</a></nav>
+<main><h1>貝斯譜目錄</h1><input id="q" placeholder="搜尋歌名、歌手"><table><thead><tr><th>歌名</th><th>歌手</th><th>原調</th></tr></thead><tbody><tr><td><a href="goodband-meiyouyong/">他們說我是沒有用的年輕人</a></td><td>好樂團</td><td>Ab</td></tr><tr><td><a href="alin-xingfule/">幸福了 然後呢</a></td><td>A-Lin</td><td>Db</td></tr><tr><td><a href="accusefive-pixingdaiyue/">披星戴月的想你</a></td><td>告五人</td><td>E</td></tr></tbody></table></main>
+<script>const q=document.getElementById('q');if(q)q.oninput=()=>{const ws=q.value.trim().toLowerCase().split(/\s+/);document.querySelectorAll('tbody tr').forEach(r=>{const t=r.textContent.toLowerCase();r.style.display=ws.every(w=>t.includes(w))?'':'none';});};</script></body></html>

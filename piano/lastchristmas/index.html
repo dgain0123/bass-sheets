@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Last Christmas / Taylor Swift 鋼琴譜</title>
+<style>
+:root{--bg:#fafaf7;--fg:#222;--muted:#666;--line:#ddd;--accent:#2f6f8f}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1e;--fg:#eee;--muted:#aaa;--line:#444;--accent:#7fb8d6}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC",sans-serif}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
+nav.top a{font-size:14px;color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px}
+nav.top a.on{background:var(--accent);color:var(--bg)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}
+.seg button{font-size:15px;padding:5px 12px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
+#print{font-size:15px;padding:5px 12px;border:0;border-radius:4px;background:var(--accent);color:var(--bg);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--bg)} .note{color:var(--muted);font-size:13px}
+iframe{width:100%;height:calc(100vh - 110px);border:0;background:#fff}
+</style></head><body>
+<nav class="top"><a href="../../">首頁</a><a href="../../drum/">鼓譜</a><a href="../../bass/">貝斯譜</a><a href="../../piano/" class="on">鋼琴譜</a></nav>
+<header><h1>Last Christmas / Taylor Swift</h1><span class="seg" id="part"><button data-s="acc" class="on">伴奏譜</button><button data-s="solo">演奏譜</button></span><span class="seg" id="level"><button data-s="beginner">初階</button><button data-s="intermediate">中階</button><button data-s="full" class="on">原版</button></span><span class="seg" id="kind"><button data-s="staff" class="on">五線譜</button><button data-s="jianpu">簡譜</button></span><button id="print">列印 PDF</button><span id="tip" class="note"></span><span class="note">音訊轉譜（自動）；伴奏譜＝唱歌時伴奏、演奏譜＝右手彈旋律</span></header>
+<iframe id="pdf"></iframe>
+<script>
+const st={part:"acc",level:"full",kind:"staff"},pdf=document.getElementById("pdf");
+function show(){pdf.src="pdf/"+st.part+"_"+st.level+"_"+st.kind+".pdf";}
+document.getElementById("print").onclick=()=>{window.open(pdf.src,"_blank");
+document.getElementById("tip").textContent="已在新分頁開 PDF，按 ⌘P（手機：分享→列印）";};
+document.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+st[g.id]=b.dataset.s;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));show();}));
+show();
+</script></body></html>
