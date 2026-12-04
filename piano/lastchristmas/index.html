@@ -9,7 +9,7 @@ nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
 nav.top a{font-size:14px;color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px}
 nav.top a.on{background:var(--accent);color:var(--bg)}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-h1{font-size:18px;margin:0}
+h1{font-size:18px;margin:0} label{font-size:15px} select{font-size:15px;padding:4px 6px}
 .seg button{font-size:15px;padding:5px 12px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
 #print{font-size:15px;padding:5px 12px;border:0;border-radius:4px;background:var(--accent);color:var(--bg);cursor:pointer}
 .seg button.on{background:var(--accent);color:var(--bg)} .note{color:var(--muted);font-size:13px}
@@ -17,13 +17,15 @@ h1{font-size:18px;margin:0}
 iframe{width:100%;height:calc(100vh - 110px);border:0;background:#fff}
 </style></head><body>
 <nav class="top"><a href="../../">首頁</a><a href="../../drum/">鼓譜</a><a href="../../bass/">貝斯譜</a><a href="../../piano/" class="on">鋼琴譜</a></nav>
-<header><h1>Last Christmas / Taylor Swift</h1><span class="seg" id="part"><button data-s="acc" class="on">伴奏譜</button><button data-s="solo">演奏譜</button></span><span class="seg" id="level"><button data-s="beginner">初階</button><button data-s="intermediate">中階</button><button data-s="full" class="on">原版</button></span><span class="seg" id="kind"><button data-s="staff" class="on">五線譜</button><button data-s="jianpu">簡譜</button></span><span class="seg" id="chord"><button data-s="letter" class="on">英文和弦</button><button data-s="number">數字和弦</button></span><button id="print">列印 PDF</button><span id="tip" class="note"></span><span class="note">音訊轉譜（自動）；伴奏譜＝唱歌時伴奏、演奏譜＝右手彈旋律</span></header>
+<header><h1>Last Christmas / Taylor Swift</h1><label>調：<select id="key"><option value="C">C 大調</option><option value="Db">Db 大調</option><option value="D">D 大調</option><option value="Eb">Eb 大調</option><option value="E">E 大調</option><option value="F" selected>F 大調（原調）</option><option value="F#">F# 大調</option><option value="G">G 大調</option><option value="Ab">Ab 大調</option><option value="A">A 大調</option><option value="Bb">Bb 大調</option><option value="B">B 大調</option></select></label><span class="seg" id="part"><button data-s="acc" class="on">伴奏譜</button><button data-s="solo">演奏譜</button></span><span class="seg" id="level"><button data-s="beginner">初階</button><button data-s="intermediate">中階</button><button data-s="full" class="on">原版</button></span><span class="seg" id="kind"><button data-s="staff" class="on">五線譜</button><button data-s="jianpu">簡譜</button></span><span class="seg" id="chord"><button data-s="letter" class="on">英文和弦</button><button data-s="number">數字和弦</button></span><button id="print">列印 PDF</button><span id="tip" class="note"></span><span class="note">音訊轉譜（自動）；伴奏譜＝唱歌時伴奏、演奏譜＝右手彈旋律；數字和弦 1＝大調主音，轉調不變</span></header>
 <iframe id="pdf"></iframe>
 <script>
-const st={part:"acc",level:"full",kind:"staff",chord:"letter"},pdf=document.getElementById("pdf");
+const st={part:"acc",level:"full",kind:"staff",chord:"letter"},pdf=document.getElementById("pdf"),key=document.getElementById("key");
 function show(){const j=st.kind==="jianpu";
-pdf.src=j?"pdf/lyric_"+st.chord+".pdf":"pdf/"+st.part+"_"+st.level+"_staff_"+st.chord+".pdf";
+const k="pdf/"+encodeURIComponent(key.value)+"_";
+pdf.src=k+(j?"lyric_"+st.chord:st.part+"_"+st.level+"_staff_"+st.chord)+".pdf";
 ["part","level"].forEach(i=>document.getElementById(i).classList.toggle("off",j));}
+key.onchange=show;
 document.getElementById("print").onclick=()=>{window.open(pdf.src,"_blank");
 document.getElementById("tip").textContent="已在新分頁開 PDF，按 ⌘P（手機：分享→列印）";};
 document.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{
