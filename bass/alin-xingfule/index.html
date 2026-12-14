@@ -11,10 +11,12 @@ h1{font-size:18px;margin:0} label{font-size:15px} select{font-size:15px;padding:
 #print{font-size:15px;padding:5px 12px;border:0;border-radius:4px;background:var(--accent);color:var(--bg);cursor:pointer}
 .seg button.on{background:var(--accent);color:var(--bg)} .note{color:var(--muted);font-size:13px}
 #home{font-size:15px;color:var(--accent);text-decoration:none;padding:5px 10px;border:1px solid var(--accent);border-radius:4px}
-iframe{width:100%;height:calc(100vh - 110px);border:0;background:#fff}
+iframe{width:100%;height:calc(100vh - 70px);border:0;background:#fff}
 nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
 nav.top a{font-size:14px;color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px}
 nav.top a.on{background:var(--accent);color:var(--bg)}
+#pdf iframe{width:100%;height:calc(100vh - 110px);border:0;background:#fff;display:block}
+#pdf canvas{width:100%;height:auto;display:block;background:#fff;margin:0 0 8px}
 </style></head><body>
 <nav class="top"><a href="../../">首頁</a><a href="../../drum/">鼓譜</a><a href="../../bass/" class="on">貝斯譜</a><a href="../../piano/">鋼琴譜</a></nav>
 
@@ -24,7 +26,8 @@ nav.top a.on{background:var(--accent);color:var(--bg)}
 <span class="seg" id="kind"><button data-s="staff" class="on">Bass 五線譜</button><button data-s="tab">Tab 指板譜</button><button data-s="lyric">簡譜</button></span>
 <button id="print">列印 PDF</button>
 <span id="tip" class="note"></span></header>
-<iframe id="pdf"></iframe>
+<div id="pdf"></div>
+<script src="../../viewer/view.js"></script>
 <script>
 let style="letter",kind="staff";
 const key=document.getElementById("key"),pdf=document.getElementById("pdf");
