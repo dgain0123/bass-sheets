@@ -3,7 +3,7 @@
 // 用法：<div id="pdf"></div><script src="…/viewer/view.js"></script>，之後照舊設 pdf.src＝換檔、讀 pdf.src＝目前的檔。
 (function () {
   const box = document.getElementById("pdf"), base = document.currentScript.src.replace(/[^/]*$/, "");
-  let url = "", turn = 0, lib = null;
+  let url = "", turn = 0, lib = null, blob = "";
   const mobile = matchMedia("(pointer: coarse)").matches;
   const frame = mobile ? null : box.appendChild(document.createElement("iframe"));
   // [R:print-no-toolbar]（2026-12-22 使用者「我印譜的時候都會多一張這個害我多浪費一張紙」「每個樂器都要改」）：
@@ -53,12 +53,34 @@
       if (task) task.destroy();
     }
   }
+  const say = s => { const e = document.getElementById("tip"); if (e) e.textContent = s; };
+  const wait = on => { const e = document.getElementById("print"); if (e) e.disabled = on; };
+  function place(u, me) {
+    url = u;
+    wait(false);
+    if (frame) frame.src = u;
+    else draw(u, me);
+  }
+  // 選單選的是小調 → 那份譜的補丁在哪；選大調＝空的
+  box.minor = u => {
+    const k = document.getElementById("key"), o = k && k.selectedOptions[0], m = /^pdf\/(.*)\.pdf(\.enc)?$/.exec(u);
+    return o && o.dataset.minor && m ? "minor/" + m[1] + ".tail" + (m[2] || "") : "";
+  };
   Object.defineProperty(box, "src", {
     get: () => url,
     set: u => {
-      url = u;
-      if (frame) frame.src = u;
-      else draw(u, ++turn);
+      const me = ++turn, t = box.minor(u);
+      if (!t) return place(u, me);
+      // [R:minor-keys] 選小調＝大調那份＋一小段補丁，接起來就是「Key: Bm」的譜；還沒接好前不給印，免得印到大調的
+      url = "";
+      wait(true);
+      Promise.all([u, t].map(x => fetch(x).then(r => { if (!r.ok) throw new Error(x); return r.arrayBuffer(); }))).then(d => {
+        if (me !== turn) return;
+        const old = blob;
+        blob = URL.createObjectURL(new Blob(d, {type: "application/pdf"}));
+        place(blob, me);
+        if (old) setTimeout(() => URL.revokeObjectURL(old), 60000);
+      }).catch(() => { if (me === turn) say("載不到譜，請重新整理"); });
     },
   });
 })();

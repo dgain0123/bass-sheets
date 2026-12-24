@@ -4,7 +4,7 @@
   const form = document.getElementById("lock"), box = document.getElementById("pdf"), msg = document.getElementById("lockmsg");
   const input = form.querySelector("input"), memo = "songlock:" + form.dataset.salt;
   const salt = Uint8Array.from(atob(form.dataset.salt), c => c.charCodeAt(0));
-  let key = null, want = "", turn = 0, blob = "";
+  let key = null, want = "", more = "", turn = 0, blob = "";
   const recall = () => { try { return localStorage.getItem(memo) || ""; } catch (e) { return ""; } };
   const keep = p => { try { p ? localStorage.setItem(memo, p) : localStorage.removeItem(memo); } catch (e) {} };
   const lockUi = on => { document.body.dataset.locked = on ? "1" : "0"; };
@@ -13,16 +13,15 @@
     return crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt, iterations: 600000}, raw, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
   }
   async function show(k, me) {
-    const r = await fetch(want);
-    if (!r.ok) throw new Error("載不到譜，請重新整理");
-    const d = await r.arrayBuffer();
-    let plain;
-    try {
-      plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: d.slice(0, 12)}, k, d.slice(12));
-    } catch (e) { throw new Error("密碼不對"); }
+    const parts = await Promise.all([want, more].filter(Boolean).map(async u => {      // 選小調＝大調那份＋補丁 [R:minor-keys]，兩段都是加密的
+      const r = await fetch(u);
+      if (!r.ok) throw new Error("載不到譜，請重新整理");
+      const d = await r.arrayBuffer();
+      return crypto.subtle.decrypt({name: "AES-GCM", iv: d.slice(0, 12)}, k, d.slice(12)).catch(() => { throw new Error("密碼不對"); });
+    }));
     if (me !== turn) return false;                       // 解到一半又按了別的譜：這次的不要了
     const old = blob;
-    blob = URL.createObjectURL(new Blob([plain], {type: "application/pdf"}));
+    blob = URL.createObjectURL(new Blob(parts, {type: "application/pdf"}));
     box.src = blob;
     if (old) setTimeout(() => URL.revokeObjectURL(old), 60000);
     return true;
@@ -43,6 +42,7 @@
   window.songLock = {
     open(u) {
       want = u;
+      more = box.minor(u);
       if (key) show(key, ++turn).catch(e => { msg.textContent = e.message; lockUi(true); });
       else if (recall()) unlock(recall());
     },
