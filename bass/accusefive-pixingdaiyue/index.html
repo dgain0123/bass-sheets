@@ -15,13 +15,15 @@ iframe{width:100%;height:calc(100vh - 70px);border:0;background:#fff}
 nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0}
 nav.top a{font-size:14px;color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px}
 nav.top a.on{background:var(--accent);color:var(--bg)}
+#mode button{font-size:15px;padding:5px 12px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
+#mode button.on{background:var(--accent);color:var(--bg)}
 #pdf iframe{width:100%;height:calc(100vh - 110px);border:0;background:#fff;display:block}
 #pdf canvas{width:100%;height:auto;display:block;background:#fff;margin:0 0 8px}
 </style></head><body>
 <nav class="top"><a href="../../">首頁</a><a href="../../drum/">鼓譜</a><a href="../../bass/" class="on">貝斯譜</a><a href="../../piano/">鋼琴譜</a></nav>
 
 <header><h1>披星戴月的想你 / 告五人</h1>
-<label>調：<select id="key"><optgroup label="大調"><option value="C">C 大調</option><option value="Db">Db 大調</option><option value="D">D 大調</option><option value="Eb">Eb 大調</option><option value="E" selected>E 大調（原調）</option><option value="F">F 大調</option><option value="F#">F# 大調</option><option value="G">G 大調</option><option value="Ab">Ab 大調</option><option value="A">A 大調</option><option value="Bb">Bb 大調</option><option value="B">B 大調</option></optgroup><optgroup label="小調"><option value="Eb" data-minor="Cm">Cm 小調</option><option value="E" data-minor="C#m">C#m 小調（原調）</option><option value="F" data-minor="Dm">Dm 小調</option><option value="F#" data-minor="D#m">D#m 小調</option><option value="G" data-minor="Em">Em 小調</option><option value="Ab" data-minor="Fm">Fm 小調</option><option value="A" data-minor="F#m">F#m 小調</option><option value="Bb" data-minor="Gm">Gm 小調</option><option value="B" data-minor="G#m">G#m 小調</option><option value="C" data-minor="Am">Am 小調</option><option value="Db" data-minor="Bbm">Bbm 小調</option><option value="D" data-minor="Bm">Bm 小調</option></optgroup></select></label>
+<label>調：<select id="key"><option value="C" data-minor="Am">C 大調（Am）</option><option value="Db" data-minor="Bbm">Db 大調（Bbm）</option><option value="D" data-minor="Bm">D 大調（Bm）</option><option value="Eb" data-minor="Cm">Eb 大調（Cm）</option><option value="E" data-minor="C#m" selected>E 大調（C#m） 原調</option><option value="F" data-minor="Dm">F 大調（Dm）</option><option value="F#" data-minor="D#m">F# 大調（D#m）</option><option value="G" data-minor="Em">G 大調（Em）</option><option value="Ab" data-minor="Fm">Ab 大調（Fm）</option><option value="A" data-minor="F#m">A 大調（F#m）</option><option value="Bb" data-minor="Gm">Bb 大調（Gm）</option><option value="B" data-minor="G#m">B 大調（G#m）</option></select></label><span id="mode"><button data-m="major" class="on">大調</button><button data-m="minor">小調</button></span>
 <span class="seg" id="style"><button data-s="letter" class="on">英文和弦</button><button data-s="number">數字和弦</button></span>
 <span class="seg" id="kind"><button data-s="staff" class="on">Bass 五線譜</button><button data-s="tab">Tab 指板譜</button><button data-s="lyric">簡譜</button></span>
 <button id="print">列印 PDF</button>

@@ -61,10 +61,18 @@
     if (frame) frame.src = u;
     else draw(u, me);
   }
-  // 選單選的是小調 → 那份譜的補丁在哪；選大調＝空的
+  // 「大調｜小調」按鈕：換了就照現在的調重新顯示
+  const mode = document.getElementById("mode");
+  if (mode) mode.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    mode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    document.getElementById("key").onchange();
+  };
+  // 按的是「小調」→ 那份譜的補丁在哪；大調＝空的
   box.minor = u => {
-    const k = document.getElementById("key"), o = k && k.selectedOptions[0], m = /^pdf\/(.*)\.pdf(\.enc)?$/.exec(u);
-    return o && o.dataset.minor && m ? "minor/" + m[1] + ".tail" + (m[2] || "") : "";
+    const on = mode && mode.querySelector(".on"), m = /^pdf\/(.*)\.pdf(\.enc)?$/.exec(u);
+    return on && on.dataset.m === "minor" && m ? "minor/" + m[1] + ".tail" + (m[2] || "") : "";
   };
   Object.defineProperty(box, "src", {
     get: () => url,
